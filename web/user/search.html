@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>자료 검색 · 새봄도서관</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="/">새봄도서관</a>
+      <nav class="site-nav" aria-label="주 메뉴">
+        <a href="/search.html" aria-current="page">자료 검색</a>
+        <a href="/reserve.html">시설 예약</a>
+        <a href="/events.html">행사</a>
+        <a href="/lost.html">분실물</a>
+        <a href="/my.html">내 서재</a>
+      </nav>
+      <div id="account" class="account"></div>
+    </div>
+  </header>
+
+  <main class="wrap search-page">
+    <form id="search-form" class="search-bar" role="search">
+      <label class="visually-hidden" for="q">검색어</label>
+      <input id="q" name="q" type="search" placeholder="도서명·저자·출판사·도서ID" autocomplete="off">
+      <button type="submit">검색</button>
+    </form>
+
+    <div class="search-layout">
+      <aside class="filter" aria-labelledby="filter-title">
+        <h2 id="filter-title">장르</h2>
+        <ul id="genre-filter" class="filter-list"></ul>
+      </aside>
+
+      <section aria-labelledby="result-title">
+        <h1 id="result-title" class="result-title">검색 결과</h1>
+        <p id="summary" class="summary" aria-live="polite"></p>
+        <ol id="results" class="results"></ol>
+        <p id="message" class="notice" hidden></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">새봄도서관</div>
+  </footer>
+
+  <script type="module" src="/header.js"></script>
+  <script type="module" src="/search.js"></script>
+  <script type="module" src="/faq.js"></script>
+</body>
+</html>

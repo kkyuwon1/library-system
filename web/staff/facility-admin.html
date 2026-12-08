@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>시설 관리 · 새봄도서관 업무 시스템</title>
+  <link rel="stylesheet" href="/staff/style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">새봄도서관<span>업무 시스템</span></div>
+    <nav aria-label="업무 메뉴">
+      <p class="nav-group">자료</p>
+      <a href="/staff/">도서 관리</a>
+      <a href="/staff/requests.html">희망 도서</a>
+      <p class="nav-group">이용자</p>
+      <a href="/staff/desk.html">대출·반납</a>
+      <a href="/staff/members.html">회원 관리</a>
+      <p class="nav-group">시설</p>
+      <a href="/staff/facilities.html">시설 예약</a>
+      <a href="/staff/facility-admin.html" aria-current="page">시설 관리</a>
+      <p class="nav-group">운영</p>
+      <a href="/staff/events.html">행사 관리</a>
+      <a href="/staff/lost.html">분실물 관리</a>
+      <p class="nav-group nav-hr" hidden>인사</p>
+      <a class="nav-hr" href="/staff/hr.html" hidden>직원 관리</a>
+      <a class="nav-hr" href="/staff/workers.html" hidden>요원·봉사자</a>
+    </nav>
+    <div class="sidebar-foot">
+      <div id="staff-user" class="staff-user"></div>
+      <a class="to-user" href="/" target="_blank" rel="noopener">이용자 사이트 열기 ↗</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <header class="page-head">
+      <div>
+        <h1>시설 관리</h1>
+        <p class="sub">시설·팀룸·미디어 등록·수정 · 남은 예약과 어긋나는 변경은 불가</p>
+      </div>
+    </header>
+
+    <div class="toolbar admin-toolbar">
+      <div class="segmented" role="group" aria-label="관리 대상">
+        <button type="button" class="seg" data-tab="facilities" aria-pressed="true">시설</button>
+        <button type="button" class="seg" data-tab="teamRooms" aria-pressed="false">팀룸</button>
+        <button type="button" class="seg" data-tab="media" aria-pressed="false">미디어 자료</button>
+        <button type="button" class="seg" data-tab="mediaSeats" aria-pressed="false">감상 좌석</button>
+      </div>
+      <button id="add" class="btn primary" type="button">시설 등록</button>
+    </div>
+
+    <div id="stats" class="stats" aria-live="polite"></div>
+
+    <div class="table-wrap compact">
+      <table id="table" class="admin-table">
+        <thead><tr id="head"></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p id="message" class="message" hidden></p>
+    </div>
+  </main>
+
+  <dialog id="edit-dialog" aria-labelledby="edit-title">
+    <form id="edit-form" novalidate>
+      <h2 id="edit-title">시설 등록</h2>
+      <p id="edit-note" class="sub" hidden></p>
+      <p id="edit-error" class="form-error" role="alert" hidden></p>
+      <div id="edit-fields" class="grid"></div>
+      <div class="dialog-actions">
+        <button class="btn ghost" type="button" id="cancel-edit">취소</button>
+        <button class="btn primary" type="submit" id="submit-edit">등록</button>
+      </div>
+    </form>
+  </dialog>
+
+  <datalist id="media-types"></datalist>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="/staff/shell.js"></script>
+  <script type="module" src="/staff/facility-admin.js"></script>
+</body>
+</html>

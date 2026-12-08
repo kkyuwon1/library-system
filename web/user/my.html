@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>내 서재 · 새봄도서관</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="/">새봄도서관</a>
+      <nav class="site-nav" aria-label="주 메뉴">
+        <a href="/search.html">자료 검색</a>
+        <a href="/reserve.html">시설 예약</a>
+        <a href="/events.html">행사</a>
+        <a href="/lost.html">분실물</a>
+        <a href="/my.html" aria-current="page">내 서재</a>
+      </nav>
+      <div id="account" class="account"></div>
+    </div>
+  </header>
+
+  <main class="wrap my-page">
+    <h1>내 서재</h1>
+    <p id="my-error" class="notice" hidden></p>
+
+    <section id="my-status" class="my-status" aria-live="polite" hidden></section>
+
+    <section class="my-section" aria-labelledby="loans-title">
+      <h2 id="loans-title">대출 현황</h2>
+      <p id="renew-result" class="renew-result" role="status" hidden></p>
+      <ol id="loans" class="my-loans"></ol>
+      <p id="loans-empty" class="notice" hidden>대출 중인 도서 없음</p>
+    </section>
+
+    <section class="my-section" aria-labelledby="wish-title">
+      <h2 id="wish-title">희망 도서</h2>
+      <form id="wish-form" class="wish-form" novalidate>
+        <label class="wish-field"><span>도서명 <b>*</b></span><input id="wish-title-input" name="title" placeholder="예: 프로젝트 헤일메리" maxlength="255" required></label>
+        <label class="wish-field"><span>저자</span><input id="wish-author" name="author" placeholder="예: 앤디 위어" maxlength="255"></label>
+        <label class="wish-field"><span>출판사</span><input id="wish-publisher" name="publisher" placeholder="예: 알에이치코리아" maxlength="255"></label>
+        <button type="submit" id="wish-submit">신청</button>
+      </form>
+      <p class="wish-rule">1인 최대 3건 대기 · 소장 도서 제외 · 구비 시 상태 자동 변경</p>
+      <p id="wish-result" class="renew-result" role="status" hidden></p>
+      <ul id="wishes" class="wishes"></ul>
+      <p id="wishes-empty" class="notice" hidden>신청 내역 없음</p>
+    </section>
+
+    <section class="my-section" aria-labelledby="history-title">
+      <h2 id="history-title">대출 이력</h2>
+      <table class="my-history">
+        <thead>
+          <tr><th scope="col">도서명</th><th scope="col">대출일</th><th scope="col">반납일</th><th scope="col">비고</th></tr>
+        </thead>
+        <tbody id="history"></tbody>
+      </table>
+      <p id="history-empty" class="notice" hidden>대출 이력 없음</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">새봄도서관</div>
+  </footer>
+
+  <script type="module" src="/header.js"></script>
+  <script type="module" src="/my.js"></script>
+  <script type="module" src="/faq.js"></script>
+</body>
+</html>

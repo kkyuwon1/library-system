@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>행사 관리 · 새봄도서관 업무 시스템</title>
+  <link rel="stylesheet" href="/staff/style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">새봄도서관<span>업무 시스템</span></div>
+    <nav aria-label="업무 메뉴">
+      <p class="nav-group">자료</p>
+      <a href="/staff/">도서 관리</a>
+      <a href="/staff/requests.html">희망 도서</a>
+      <p class="nav-group">이용자</p>
+      <a href="/staff/desk.html">대출·반납</a>
+      <a href="/staff/members.html">회원 관리</a>
+      <p class="nav-group">시설</p>
+      <a href="/staff/facilities.html">시설 예약</a>
+      <a href="/staff/facility-admin.html">시설 관리</a>
+      <p class="nav-group">운영</p>
+      <a href="/staff/events.html" aria-current="page">행사 관리</a>
+      <a href="/staff/lost.html">분실물 관리</a>
+      <p class="nav-group nav-hr" hidden>인사</p>
+      <a class="nav-hr" href="/staff/hr.html" hidden>직원 관리</a>
+      <a class="nav-hr" href="/staff/workers.html" hidden>요원·봉사자</a>
+    </nav>
+    <div class="sidebar-foot">
+      <div id="staff-user" class="staff-user"></div>
+      <a class="to-user" href="/" target="_blank" rel="noopener">이용자 사이트 열기 ↗</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <header class="page-head">
+      <div>
+        <h1>행사 관리</h1>
+        <p class="sub">행사·유형 등록·수정 · 회원 신청자 관리 · 신청자 있는 행사는 삭제 불가</p>
+      </div>
+    </header>
+
+    <div class="toolbar admin-toolbar">
+      <div class="segmented" role="group" aria-label="관리 대상">
+        <button type="button" class="seg" data-tab="events" aria-pressed="true">행사</button>
+        <button type="button" class="seg" data-tab="types" aria-pressed="false">유형</button>
+      </div>
+      <button id="add" class="btn primary" type="button">행사 등록</button>
+    </div>
+
+    <div id="stats" class="stats" aria-live="polite"></div>
+
+    <div class="table-wrap compact">
+      <table class="admin-table">
+        <thead><tr id="head"></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p id="message" class="message" hidden></p>
+    </div>
+  </main>
+
+  <dialog id="edit-dialog" aria-labelledby="edit-title">
+    <form id="edit-form" novalidate>
+      <h2 id="edit-title">등록</h2>
+      <p id="edit-note" class="sub" hidden></p>
+      <p id="edit-error" class="form-error" role="alert" hidden></p>
+      <div id="edit-fields" class="grid"></div>
+      <div class="dialog-actions">
+        <button class="btn ghost danger" type="button" id="delete-edit" hidden>행사 삭제</button>
+        <button class="btn ghost" type="button" id="cancel-edit">취소</button>
+        <button class="btn primary" type="submit" id="submit-edit">등록</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="applicants-dialog" class="wide" aria-labelledby="applicants-title">
+    <form method="dialog">
+      <h2 id="applicants-title">신청자</h2>
+      <p id="applicants-sub" class="sub"></p>
+      <p id="applicants-error" class="form-error" role="alert" hidden></p>
+      <div class="table-wrap compact">
+        <table>
+          <thead><tr><th scope="col">회원</th><th scope="col">연락처</th><th scope="col">신청 시각</th><th scope="col"><span class="visually-hidden">취소</span></th></tr></thead>
+          <tbody id="applicant-rows"></tbody>
+        </table>
+        <p id="applicants-empty" class="message" hidden>신청자 없음</p>
+      </div>
+      <div class="dialog-actions">
+        <button class="btn primary" type="submit">닫기</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="/staff/shell.js"></script>
+  <script type="module" src="/staff/events.js"></script>
+</body>
+</html>

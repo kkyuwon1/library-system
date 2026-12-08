@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>행사 · 새봄도서관</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="/">새봄도서관</a>
+      <nav class="site-nav" aria-label="주 메뉴">
+        <a href="/search.html">자료 검색</a>
+        <a href="/reserve.html">시설 예약</a>
+        <a href="/events.html" aria-current="page">행사</a>
+        <a href="/lost.html">분실물</a>
+        <a href="/my.html">내 서재</a>
+      </nav>
+      <div id="account" class="account"></div>
+    </div>
+  </header>
+
+    <main class="wrap event-page">
+    <h1>행사</h1>
+    <p class="lead">강연·독서교실·북클럽 · 회원 신청 · 취소는 행사 전날까지</p>
+
+    <section id="mine-section" class="my-section" aria-labelledby="mine-title" hidden>
+      <h2 id="mine-title">내 신청</h2>
+      <ul id="mine" class="res-list"></ul>
+      <p id="mine-empty" class="res-empty" hidden>신청한 행사 없음</p>
+    </section>
+
+    <section class="my-section" aria-labelledby="list-title">
+      <h2 id="list-title">예정 행사</h2>
+      <p id="event-msg" class="renew-result" role="status" aria-live="polite" hidden></p>
+      <ul id="events" class="event-list"></ul>
+      <p id="events-empty" class="notice" hidden>예정 행사 없음</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">새봄도서관</div>
+  </footer>
+
+  <script type="module" src="/header.js"></script>
+  <script type="module" src="/events.js"></script>
+  <script type="module" src="/faq.js"></script>
+</body>
+</html>

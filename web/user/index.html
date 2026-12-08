@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>새봄도서관</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="/">새봄도서관</a>
+      <nav class="site-nav" aria-label="주 메뉴">
+        <a href="/search.html">자료 검색</a>
+        <a href="/reserve.html">시설 예약</a>
+        <a href="/events.html">행사</a>
+        <a href="/lost.html">분실물</a>
+        <a href="/my.html">내 서재</a>
+      </nav>
+      <div id="account" class="account"></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow">새봄도서관</p>
+        <h1>소장 자료 검색</h1>
+        <form class="search-big" action="/search.html" method="get" role="search">
+          <label class="visually-hidden" for="q">검색어</label>
+          <input id="q" name="q" type="search" placeholder="도서명·저자·출판사·도서ID" autocomplete="off">
+          <button type="submit">검색</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="wrap section" aria-labelledby="facility-title">
+      <h2 id="facility-title">시설 예약</h2>
+      <ul class="facility-links">
+        <li><a class="facility-link" href="/reserve.html?tab=SEAT"><strong>열람실 좌석</strong><span id="seat-now">오늘·내일 · 1~4시간</span></a></li>
+        <li><a class="facility-link" href="/reserve.html?tab=TEAMROOM"><strong>팀룸</strong><span>2인 이상 · 7일 이내 · 1~3시간</span></a></li>
+        <li><a class="facility-link" href="/reserve.html?tab=MEDIA"><strong>미디어 감상</strong><span>DVD·블루레이·오디오북 · 좌석 자동 배정</span></a></li>
+      </ul>
+    </section>
+
+    <section class="wrap section" aria-labelledby="events-title">
+      <h2 id="events-title">다가오는 행사 <a class="more-link" href="/events.html">전체 보기</a></h2>
+      <ul id="home-events" class="home-events"></ul>
+      <p id="home-events-empty" class="notice" hidden>예정 행사 없음</p>
+    </section>
+
+    <div class="wrap home-grid">
+      <section class="section" aria-labelledby="picks-title">
+        <h2 id="picks-title">사서 추천</h2>
+        <ul id="picks" class="picks"></ul>
+        <p id="picks-empty" class="notice" hidden>추천 도서 없음</p>
+      </section>
+      <section class="section" aria-labelledby="popular-title">
+        <h2 id="popular-title">인기 도서 <small>최근 3개월</small></h2>
+        <ol id="popular" class="popular"></ol>
+        <p id="popular-empty" class="notice" hidden>대출 기록 없음</p>
+      </section>
+    </div>
+
+    <section class="wrap section">
+      <h2>장르별 자료</h2>
+      <ul id="genre-list" class="chips" aria-live="polite"></ul>
+      <p id="genre-error" class="notice" hidden></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">새봄도서관</div>
+  </footer>
+
+  <script type="module" src="/header.js"></script>
+  <script type="module" src="/home.js"></script>
+  <script type="module" src="/faq.js"></script>
+</body>
+</html>

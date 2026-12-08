@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>희망 도서 · 새봄도서관 업무 시스템</title>
+  <link rel="stylesheet" href="/staff/style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">새봄도서관<span>업무 시스템</span></div>
+    <nav aria-label="업무 메뉴">
+      <p class="nav-group">자료</p>
+      <a href="/staff/">도서 관리</a>
+      <a href="/staff/requests.html" aria-current="page">희망 도서</a>
+      <p class="nav-group">이용자</p>
+      <a href="/staff/desk.html">대출·반납</a>
+      <a href="/staff/members.html">회원 관리</a>
+      <p class="nav-group">시설</p>
+      <a href="/staff/facilities.html">시설 예약</a>
+      <a href="/staff/facility-admin.html">시설 관리</a>
+      <p class="nav-group">운영</p>
+      <a href="/staff/events.html">행사 관리</a>
+      <a href="/staff/lost.html">분실물 관리</a>
+      <p class="nav-group nav-hr" hidden>인사</p>
+      <a class="nav-hr" href="/staff/hr.html" hidden>직원 관리</a>
+      <a class="nav-hr" href="/staff/workers.html" hidden>요원·봉사자</a>
+    </nav>
+    <div class="sidebar-foot">
+      <div id="staff-user" class="staff-user"></div>
+      <a class="to-user" href="/" target="_blank" rel="noopener">이용자 사이트 열기 ↗</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <header class="page-head">
+      <div>
+        <h1>희망 도서</h1>
+        <p class="sub">회원 신청 처리 · 구비 등록 시 신청 자동 완료</p>
+      </div>
+    </header>
+
+    <div class="toolbar segmented" role="group" aria-label="처리 상태">
+      <button type="button" class="seg" data-status="REQUESTED" aria-pressed="true">대기</button>
+      <button type="button" class="seg" data-status="ACQUIRED" aria-pressed="false">구비</button>
+      <button type="button" class="seg" data-status="REJECTED" aria-pressed="false">반려</button>
+      <button type="button" class="seg" data-status="" aria-pressed="false">전체</button>
+    </div>
+
+    <div id="stats" class="stats" aria-live="polite"></div>
+
+    <div class="table-wrap compact">
+      <table class="requests">
+        <thead>
+          <tr>
+            <th scope="col">신청일</th>
+            <th scope="col">도서명 · 저자 · 출판사</th>
+            <th scope="col">신청자</th>
+            <th scope="col">상태</th>
+            <th scope="col"><span class="visually-hidden">처리</span></th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p id="message" class="message" hidden></p>
+    </div>
+  </main>
+
+  <dialog id="reject-dialog" aria-labelledby="reject-title">
+    <form id="reject-form" novalidate>
+      <h2 id="reject-title">신청 반려</h2>
+      <p id="reject-target" class="sub"></p>
+      <p id="reject-error" class="form-error" role="alert" hidden></p>
+      <div class="grid">
+        <label class="wide"><span>반려 사유 <b>*</b></span><input name="reason" required maxlength="255" placeholder="예: 절판 도서"></label>
+      </div>
+      <div class="dialog-actions">
+        <button class="btn ghost" type="button" id="cancel-reject">취소</button>
+        <button class="btn primary" type="submit" id="submit-reject">반려</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="acquire-dialog" aria-labelledby="acquire-title">
+    <form id="acquire-form" novalidate>
+      <h2 id="acquire-title">구비 등록</h2>
+      <p class="sub">같은 도서(도서명·저자)의 대기 신청은 등록과 함께 구비 완료</p>
+      <p id="acquire-error" class="form-error" role="alert" hidden></p>
+      <div class="grid">
+        <label><span>도서ID <b>*</b></span><input name="bookId" required maxlength="20" placeholder="예: B0100"></label>
+        <label><span>ISBN</span><input name="isbn" inputmode="numeric" placeholder="숫자 13자리"></label>
+        <label class="wide"><span>제목 <b>*</b></span><input name="title" required maxlength="255"></label>
+        <label><span>저자</span><input name="author" maxlength="255"></label>
+        <label><span>출판사</span><input name="publisher" maxlength="255"></label>
+        <label><span>장르</span><select name="genreId"><option value="">선택 안 함</option></select></label>
+        <label><span>자료실</span><input name="storageRoom" maxlength="255"></label>
+        <label class="wide"><span>분류</span><input name="classification" maxlength="255" placeholder="예: 813.7"></label>
+      </div>
+      <div class="dialog-actions">
+        <button class="btn ghost" type="button" id="cancel-acquire">취소</button>
+        <button class="btn primary" type="submit" id="submit-acquire">등록</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="/staff/shell.js"></script>
+  <script type="module" src="/staff/requests.js"></script>
+</body>
+</html>

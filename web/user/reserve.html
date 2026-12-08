@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>시설 예약 · 새봄도서관</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="/">새봄도서관</a>
+      <nav class="site-nav" aria-label="주 메뉴">
+        <a href="/search.html">자료 검색</a>
+        <a href="/reserve.html" aria-current="page">시설 예약</a>
+        <a href="/events.html">행사</a>
+        <a href="/lost.html">분실물</a>
+        <a href="/my.html">내 서재</a>
+      </nav>
+      <div id="account" class="account"></div>
+    </div>
+  </header>
+
+  <main class="wrap reserve-page">
+    <h1>시설 예약</h1>
+
+    <section class="my-section" aria-labelledby="mine-title">
+      <h2 id="mine-title">내 예약</h2>
+      <ul id="mine" class="res-list"></ul>
+      <p id="mine-empty" class="res-empty" hidden></p>
+    </section>
+
+    <div class="res-tabs" role="tablist" aria-label="시설 종류">
+      <button type="button" role="tab" id="tab-SEAT" aria-controls="panel-SEAT" aria-selected="true">열람실</button>
+      <button type="button" role="tab" id="tab-TEAMROOM" aria-controls="panel-TEAMROOM" aria-selected="false">팀룸</button>
+      <button type="button" role="tab" id="tab-MEDIA" aria-controls="panel-MEDIA" aria-selected="false">미디어</button>
+    </div>
+    <p id="res-msg" class="renew-result" role="status" hidden></p>
+
+    <!-- 열람실 -->
+    <section id="panel-SEAT" class="res-panel" role="tabpanel" aria-labelledby="tab-SEAT">
+      <p class="res-rule" data-rule="SEAT"></p>
+      <div id="rooms" class="room-chips"></div>
+      <div class="res-controls">
+        <label><span>날짜</span><select id="seat-date"></select></label>
+        <label><span>시작</span><select id="seat-start"></select></label>
+        <label><span>이용</span><select id="seat-hours"></select></label>
+      </div>
+      <div class="seat-legend"><span class="seat-dot free"></span>예약 가능 <span class="seat-dot taken"></span>예약됨 <span class="seat-dot picked"></span>선택</div>
+      <div id="seats" class="seat-grid" aria-label="좌석 배치"></div>
+      <div class="res-confirm">
+        <span id="seat-summary">좌석 선택</span>
+        <button type="button" id="seat-submit" class="res-button" disabled>예약</button>
+      </div>
+    </section>
+
+    <!-- 팀룸 -->
+    <section id="panel-TEAMROOM" class="res-panel" role="tabpanel" aria-labelledby="tab-TEAMROOM" hidden>
+      <p class="res-rule" data-rule="TEAMROOM"></p>
+      <div class="res-controls">
+        <label><span>날짜</span><select id="team-date"></select></label>
+      </div>
+      <div class="timetable-wrap"><table id="timetable" class="timetable"></table></div>
+      <div class="res-confirm">
+        <span id="team-summary">빈 칸 선택</span>
+        <label><span class="visually-hidden">이용 시간</span><select id="team-hours" hidden></select></label>
+        <label><span class="visually-hidden">인원</span><select id="team-headcount" hidden></select></label>
+        <button type="button" id="team-submit" class="res-button" disabled>예약</button>
+      </div>
+    </section>
+
+    <!-- 미디어 -->
+    <section id="panel-MEDIA" class="res-panel" role="tabpanel" aria-labelledby="tab-MEDIA" hidden>
+      <p class="res-rule" data-rule="MEDIA"></p>
+      <form id="media-search" class="res-search" role="search">
+        <label class="visually-hidden" for="media-q">자료 검색</label>
+        <input id="media-q" type="search" placeholder="제목·감독·유형" autocomplete="off">
+        <button type="submit">검색</button>
+      </form>
+      <ul id="media-list" class="media-list"></ul>
+      <div id="media-pick" class="media-pick" hidden>
+        <h3 id="media-title"></h3>
+        <div class="res-controls">
+          <label><span>날짜</span><select id="media-date"></select></label>
+          <label><span>시작</span><select id="media-start"></select></label>
+          <label><span>이용</span><select id="media-hours"></select></label>
+        </div>
+        <p id="media-slots" class="res-slots"></p>
+        <div class="res-confirm">
+          <span id="media-summary"></span>
+          <button type="button" id="media-submit" class="res-button">예약</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">새봄도서관</div>
+  </footer>
+
+  <script type="module" src="/header.js"></script>
+  <script type="module" src="/reserve.js"></script>
+  <script type="module" src="/faq.js"></script>
+</body>
+</html>

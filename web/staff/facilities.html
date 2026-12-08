@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>시설 예약 · 새봄도서관 업무 시스템</title>
+  <link rel="stylesheet" href="/staff/style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">새봄도서관<span>업무 시스템</span></div>
+    <nav aria-label="업무 메뉴">
+      <p class="nav-group">자료</p>
+      <a href="/staff/">도서 관리</a>
+      <a href="/staff/requests.html">희망 도서</a>
+      <p class="nav-group">이용자</p>
+      <a href="/staff/desk.html">대출·반납</a>
+      <a href="/staff/members.html">회원 관리</a>
+      <p class="nav-group">시설</p>
+      <a href="/staff/facilities.html" aria-current="page">시설 예약</a>
+      <a href="/staff/facility-admin.html">시설 관리</a>
+      <p class="nav-group">운영</p>
+      <a href="/staff/events.html">행사 관리</a>
+      <a href="/staff/lost.html">분실물 관리</a>
+      <p class="nav-group nav-hr" hidden>인사</p>
+      <a class="nav-hr" href="/staff/hr.html" hidden>직원 관리</a>
+      <a class="nav-hr" href="/staff/workers.html" hidden>요원·봉사자</a>
+    </nav>
+    <div class="sidebar-foot">
+      <div id="staff-user" class="staff-user"></div>
+      <a class="to-user" href="/" target="_blank" rel="noopener">이용자 사이트 열기 ↗</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <header class="page-head">
+      <div>
+        <h1>시설 예약</h1>
+        <p class="sub">열람실 이용 현황 · 날짜별 예약 · 취소·이용 종료</p>
+      </div>
+    </header>
+
+    <section aria-labelledby="rooms-title">
+      <h2 id="rooms-title" class="visually-hidden">열람실 이용 현황</h2>
+      <div id="rooms" class="room-cards"></div>
+    </section>
+
+    <div class="toolbar res-toolbar">
+      <button id="prev-day" class="btn" type="button" aria-label="이전 날">‹</button>
+      <label class="visually-hidden" for="date">날짜</label>
+      <input id="date" type="date">
+      <button id="next-day" class="btn" type="button" aria-label="다음 날">›</button>
+      <button id="today" class="btn ghost" type="button">오늘</button>
+      <div class="segmented" role="group" aria-label="예약 종류">
+        <button type="button" class="seg" data-kind="" aria-pressed="true">전체</button>
+        <button type="button" class="seg" data-kind="SEAT" aria-pressed="false">열람실</button>
+        <button type="button" class="seg" data-kind="TEAMROOM" aria-pressed="false">팀룸</button>
+        <button type="button" class="seg" data-kind="MEDIA" aria-pressed="false">미디어</button>
+      </div>
+    </div>
+
+    <div id="stats" class="stats" aria-live="polite"></div>
+
+    <div class="table-wrap compact">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">시간</th>
+            <th scope="col">종류</th>
+            <th scope="col">장소</th>
+            <th scope="col">비고</th>
+            <th scope="col">회원</th>
+            <th scope="col">상태</th>
+            <th scope="col"><span class="visually-hidden">처리</span></th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p id="message" class="message" hidden></p>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="/staff/shell.js"></script>
+  <script type="module" src="/staff/facilities.js"></script>
+</body>
+</html>

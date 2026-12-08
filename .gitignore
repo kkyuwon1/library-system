@@ -1,0 +1,9 @@
+# 빌드 결과
+backend/target/
+
+# DB 접속 정보 (비밀번호 포함) - 절대 올리지 않음
+backend/db.properties
+
+# IDE
+.idea/
+*.iml
