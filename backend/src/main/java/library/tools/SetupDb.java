@@ -27,7 +27,7 @@ public final class SetupDb {
 
         if (installer.databaseExists() && !reset) {
             System.out.println(name + " 데이터베이스가 이미 있어 아무것도 바꾸지 않았습니다.");
-            System.out.println("지우고 처음부터 다시 만들려면 README 의 \"샘플 데이터로 되돌리기\" 명령(--reset)을 실행하세요.");
+            System.out.println("지우고 처음부터 다시 만들려면 README 의 \"샘플 데이터로 초기화\" 명령(--reset)을 실행하세요.");
             return;
         }
         if (reset) {
